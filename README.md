@@ -114,3 +114,17 @@ Images live in `frontend/public/images/`, the corporate profile PDF in `frontend
 
 The brand film is in `frontend/public/media/`.
 
+
+## Deployment (Render + MongoDB Atlas)
+
+1. **Database**: create a free cluster on MongoDB Atlas, add a database user, allow network access `0.0.0.0/0`, and copy the connection string (`mongodb+srv://.../tam_holding`).
+2. **Load content into Atlas** (from your machine, once):
+   ```
+   cd backend
+   $env:MONGO_URI="mongodb+srv://..."; npm run seed      # PowerShell
+   ```
+   This also creates the admin user from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env`.
+3. **Render**: New → Blueprint → pick this GitHub repo. `render.yaml` sets the build (`npm run render-build`), start command, `NODE_ENV=production` and a random `JWT_SECRET`. Paste the Atlas string into `MONGO_URI` when asked.
+4. Every `git push` to `main` redeploys automatically.
+
+Free Render services sleep after 15 minutes without visits; the first visit after that takes ~30-50 seconds.
