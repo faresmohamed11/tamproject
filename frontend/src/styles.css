@@ -1,0 +1,287 @@
+/* =========================================================
+   Global styles: design tokens, base, shared UI pieces.
+   Each component has its own .css file for its own layout.
+   ========================================================= */
+
+:root {
+  --bg: #07111f;
+  --bg-2: #0b1828;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #eaf0f7;
+  --muted: #95a3b8;
+  --gold: #d4af6a;
+  --gold-2: #f2dcaa;
+  --maroon: #8a1538;
+  --teal: #1d6f7a;
+  --danger: #e06c75;
+  --success: #5ee38f;
+
+  --radius: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-latin: "Manrope", system-ui, sans-serif;
+  --header-h: 76px;
+}
+
+html[lang="ar"] {
+  --font: "IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  color-scheme: dark; /* dark scrollbars and form controls */
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+html.no-scroll { overflow: hidden; } /* while the mobile menu is open */
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; }
+p { margin: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+::selection { background: var(--gold); color: var(--bg); }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+}
+.section { display: block; padding: clamp(80px, 12vw, 140px) 0; position: relative; }
+.section--alt { background: var(--bg-2); }
+.section__head { max-width: 680px; margin-bottom: 56px; }
+.muted { color: var(--muted); }
+
+/* ---------- Typography ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.h2 {
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --bg-btn: linear-gradient(135deg, var(--gold-2), var(--gold));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-btn);
+  color: #1a1206;
+  font: 700 15px/1 var(--font);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), opacity 0.3s;
+}
+.btn::after {
+  /* shine sweep on hover */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease);
+  z-index: -1;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -12px rgba(212, 175, 106, 0.6); }
+.btn:hover::after { transform: translateX(120%); }
+.btn:disabled { opacity: 0.7; cursor: progress; transform: none; }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.btn--small { padding: 11px 18px; font-size: 14px; }
+.btn--ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-2); }
+.btn--light { --bg-btn: #fff; color: var(--bg); }
+.btn--full { width: 100%; }
+
+/* ---------- Cards with mouse-following glow (see GlowDirective) ---------- */
+.card--glow {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease), transform 0.5s var(--ease), background 0.4s var(--ease);
+}
+.card--glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(212, 175, 106, 0.14), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.card--glow:hover { border-color: rgba(212, 175, 106, 0.35); }
+.card--glow:hover::before { opacity: 1; }
+
+.icon-box {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(212, 175, 106, 0.1);
+}
+.icon-box svg {
+  width: 24px; height: 24px;
+  fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- Reveal on scroll (see RevealDirective) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(8px);
+  transition:
+    opacity 1s var(--ease),
+    transform 1s var(--ease),
+    filter 1s var(--ease),
+    border-color 0.4s var(--ease),
+    background 0.4s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.reveal.is-in { opacity: 1; transform: none; filter: none; }
+.reveal.is-done { transition-delay: 0ms; }
+
+@keyframes spin { to { rotate: 360deg; } }
+
+/* ---------- accent words: *word* in titles (see AccentPipe) ---------- */
+.accent {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold) 40%, #fff3d6 55%, var(--gold) 70%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+  padding-inline-end: 0.02em;
+}
+html[lang="ar"] .accent { font-family: inherit; font-style: normal; font-weight: inherit; }
+@keyframes shine { to { background-position: -250% 0; } }
+
+/* ---------- film grain over the whole page (very subtle) ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- popups (native <dialog>) shared by companies, leaders, articles, gallery ---------- */
+.dialog {
+  width: min(960px, 100% - 24px);
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--bg-2);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dialog[open] { animation: dialogIn 0.55s var(--ease); }
+dialog:focus-visible { outline: none; }
+.dialog::backdrop { background: rgba(3, 8, 15, 0.72); backdrop-filter: blur(10px); }
+.dialog[open]::backdrop { animation: backdropIn 0.4s var(--ease); }
+@keyframes dialogIn { from { opacity: 0; transform: translateY(40px) scale(0.96); } }
+@keyframes backdropIn { from { opacity: 0; } }
+.dialog__close {
+  position: sticky;
+  top: 16px;
+  float: inline-end;
+  margin: 16px 16px -60px 0;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(7, 17, 31, 0.7);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+html[dir="rtl"] .dialog__close { margin: 16px 0 -60px 16px; }
+.dialog__close:hover { background: var(--gold); color: var(--bg); transform: rotate(90deg); }
+
+/* custom cursor is on: hide the system one on desktop */
+html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+
+/* ---------- Respect "reduce motion" setting ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal { opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+}
+
+/* mobile menu open: hide the page behind it (cleaner, and screen readers skip it) */
+html.menu-is-open main,
+html.menu-is-open app-footer { visibility: hidden; transition: visibility 0s 0.5s; }

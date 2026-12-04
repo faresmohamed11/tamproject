@@ -1,0 +1,61 @@
+<section class="section section--alt" id="gallery">
+  <div class="container">
+    <div class="top">
+      <div class="section__head">
+        <p class="eyebrow" appReveal>{{ i18n.t('gallery.eyebrow') }}</p>
+        <h2 class="h2" appReveal><app-accent [text]="i18n.t('gallery.title')" /></h2>
+        <p class="muted" appReveal>{{ i18n.t('gallery.text') }}</p>
+      </div>
+
+      <div class="tabs" role="tablist" appReveal>
+        @for (a of albums(); track a.slug) {
+          <button type="button" role="tab" class="tab" [class.is-active]="album()?.slug === a.slug" [attr.aria-selected]="album()?.slug === a.slug" (click)="pick(a.slug)">
+            {{ i18n.pick(a.title) }}
+            <span>{{ a.items.length }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (album(); as al) {
+      <!-- the grid is re-created per album so the items animate in again -->
+      @for (key of [al.slug]; track key) {
+        <div class="grid" [class.grid--single]="al.items.length === 1">
+          @for (item of al.items; track item.src; let i = $index) {
+            <button type="button" class="tile" [style.--i]="i" (click)="open(i)">
+              <img [src]="item.poster || item.src" [alt]="i18n.pick(item.caption)" loading="lazy" />
+              @if (item.type === 'video') {
+                <span class="play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z" /></svg>
+                </span>
+              }
+              <span class="caption">{{ i18n.pick(item.caption) }}</span>
+            </button>
+          }
+        </div>
+      }
+    }
+  </div>
+</section>
+
+<!-- lightbox -->
+<dialog #dialog class="lightbox" (click)="onDialogClick($event)">
+  @if (current(); as item) {
+    <figure>
+      @if (item.type === 'video') {
+        <video [src]="item.src" [poster]="item.poster" controls autoplay playsinline></video>
+      } @else {
+        @for (src of [item.src]; track src) {
+          <img [src]="src" [alt]="i18n.pick(item.caption)" />
+        }
+      }
+      <figcaption>
+        <span>{{ i18n.pick(item.caption) }}</span>
+        <span class="count">{{ index() + 1 }} / {{ album()?.items?.length }}</span>
+      </figcaption>
+    </figure>
+    <button type="button" class="nav nav--prev" (click)="step(-1)" aria-label="Previous">‹</button>
+    <button type="button" class="nav nav--next" (click)="step(1)" aria-label="Next">›</button>
+    <button type="button" class="dialog__close x" (click)="close()" aria-label="Close">✕</button>
+  }
+</dialog>

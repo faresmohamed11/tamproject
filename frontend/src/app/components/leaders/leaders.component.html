@@ -1,0 +1,55 @@
+<section class="section section--alt" id="leaders">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow" appReveal>{{ i18n.t('leaders.eyebrow') }}</p>
+      <h2 class="h2" appReveal><app-accent [text]="i18n.t('leaders.title')" /></h2>
+      <p class="muted" appReveal>{{ i18n.t('leaders.text') }}</p>
+    </div>
+
+    <div class="grid">
+      @for (l of leaders(); track l.slug; let i = $index) {
+        <article class="leader" appReveal [revealIndex]="i">
+          <button type="button" class="photo" (click)="open(l)" [attr.aria-label]="i18n.t('leaders.read') + ': ' + i18n.pick(l.name)">
+            <img [src]="l.photo" [alt]="i18n.pick(l.name)" loading="lazy" />
+            <span class="quote-mark" aria-hidden="true">“</span>
+          </button>
+
+          <div class="info">
+            <h3>{{ i18n.pick(l.name) }}</h3>
+            <p class="role">{{ i18n.pick(l.role) }}</p>
+            <p class="quote">“{{ i18n.pick(l.quote) }}”</p>
+            <button type="button" class="read" (click)="open(l)">
+              {{ i18n.t('leaders.read') }} <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Full message popup -->
+<dialog #dialog class="dialog" (click)="onDialogClick($event)" (close)="selected.set(null)">
+  @if (selected(); as l) {
+    <article class="message">
+      <button type="button" class="close" (click)="close()" aria-label="Close">✕</button>
+
+      <aside class="side">
+        <img [src]="l.photo" [alt]="i18n.pick(l.name)" />
+        <h3>{{ i18n.pick(l.name) }}</h3>
+        <p class="role">{{ i18n.pick(l.role) }}</p>
+        @if (l.link) {
+          <a class="link" [href]="l.link" target="_blank" rel="noopener">{{ i18n.t('leaders.portfolio') }} ↗</a>
+        }
+      </aside>
+
+      <div class="text">
+        <p class="eyebrow">{{ i18n.pick(l.title) }}</p>
+        <blockquote>{{ i18n.pick(l.quote) }}</blockquote>
+        @for (p of paragraphs(l); track $index) {
+          <p>{{ p }}</p>
+        }
+      </div>
+    </article>
+  }
+</dialog>

@@ -1,0 +1,101 @@
+<section class="section section--alt" id="companies">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow" appReveal>{{ i18n.t('companies.eyebrow') }}</p>
+      <h2 class="h2" appReveal><app-accent [text]="i18n.t('companies.title')" /></h2>
+      <p class="muted" appReveal>{{ i18n.t('companies.text') }}</p>
+    </div>
+
+    <div class="grid">
+      @if (loading()) {
+        @for (i of [0, 1, 2, 3, 4, 5]; track i) {
+          <div class="company skeleton" aria-hidden="true"></div>
+        }
+      }
+
+      @for (c of companies(); track c.slug; let i = $index) {
+        <button type="button" class="company" appReveal [revealIndex]="i % 3" appGlow (click)="open(c)">
+          <img class="photo" [src]="c.image" [style.object-position]="c.imagePosition" alt="" loading="lazy" />
+          <span class="shade" aria-hidden="true"></span>
+
+          <span class="top">
+            <span class="logo"><img [src]="c.logo" [alt]="i18n.pick(c.name) + ' logo'" loading="lazy" /></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </span>
+
+          <span class="body">
+            <span class="tag">{{ i18n.pick(c.sector) }} · {{ i18n.pick(c.location) }}</span>
+            <span class="name">{{ i18n.pick(c.name) }}</span>
+            <span class="tagline">{{ i18n.pick(c.tagline) }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Company details popup -->
+<dialog #dialog class="dialog" (click)="onDialogClick($event)" (close)="selected.set(null)">
+  @if (selected(); as c) {
+    <article class="panel">
+      <header class="panel__hero">
+        <img [src]="c.image" [style.object-position]="c.imagePosition" alt="" />
+        <button type="button" class="close" (click)="close()" [attr.aria-label]="i18n.t('companies.close')">✕</button>
+        <div class="panel__title">
+          <span class="logo logo--lg"><img [src]="c.logo" alt="" /></span>
+          <div>
+            <p class="tag">{{ i18n.pick(c.sector) }} · {{ i18n.pick(c.location) }}</p>
+            <h3>{{ i18n.pick(c.name) }}</h3>
+          </div>
+        </div>
+      </header>
+
+      <div class="panel__body">
+        <p class="lead">{{ i18n.pick(c.tagline) }}</p>
+        <p class="muted">{{ i18n.pick(c.summary) }}</p>
+
+        @if (c.stats.length || c.markets?.en) {
+          <div class="facts">
+            @for (s of c.stats; track s.value) {
+              <div class="fact"><strong>{{ s.value }}</strong><span>{{ i18n.pick(s.label) }}</span></div>
+            }
+            @if (c.markets?.en) {
+              <div class="fact"><strong class="small">{{ i18n.pick(c.markets) }}</strong><span>{{ i18n.t('companies.markets') }}</span></div>
+            }
+          </div>
+        }
+
+        @if (c.statement?.text?.en) {
+          <blockquote class="statement">
+            <span>{{ i18n.pick(c.statement!.label) }}</span>
+            {{ i18n.pick(c.statement!.text) }}
+          </blockquote>
+        }
+
+        @if (c.projects.length) {
+          <h4>{{ i18n.t('companies.projects') }}</h4>
+          <div class="projects">
+            @for (p of c.projects; track p.slug) {
+              <div class="project">
+                <div class="project__img" [style.background]="p.imageBg || null">
+                  <img [src]="p.image" alt="" loading="lazy" [style.object-fit]="p.imageFit" />
+                </div>
+                <div>
+                  <p class="tag">{{ i18n.pick(p.tag) }}</p>
+                  <h5>{{ i18n.pick(p.name) }}</h5>
+                  <p class="muted">{{ i18n.pick(p.short) }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        @if (c.website?.url) {
+          <a class="btn" [href]="c.website!.url" target="_blank" rel="noopener">
+            {{ i18n.t('companies.visit') }} · {{ c.website!.label }}
+          </a>
+        }
+      </div>
+    </article>
+  }
+</dialog>

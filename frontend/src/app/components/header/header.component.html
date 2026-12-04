@@ -1,0 +1,135 @@
+<div class="progress" aria-hidden="true">
+  <span [style.transform]="'scaleX(' + progress() + ')'"></span>
+</div>
+
+<header
+  class="header"
+  [class.is-scrolled]="scrolled()"
+  [class.is-hidden]="hidden()"
+  [class.panel-open]="openPanel()"
+  [class.menu-open]="menuOpen()"
+>
+  <div class="container bar">
+    <a href="#top" class="logo" aria-label="TAM Holding Group" (click)="goSection('top', $event)">
+      <img src="images/site/tam-logo.webp" alt="TAM Holding Group" width="350" height="208" />
+    </a>
+
+    <!-- ---------- desktop menu ---------- -->
+    <nav class="nav" aria-label="Main">
+      @for (item of menu(); track item.id) {
+        <div class="nav__item" (mouseenter)="openOn(item.id)" (mouseleave)="closeSoon()">
+          <button
+            type="button"
+            class="nav__btn"
+            [class.is-active]="isActive(item)"
+            [class.is-open]="openPanel() === item.id"
+            [attr.aria-expanded]="openPanel() === item.id"
+            (click)="togglePanel(item.id)"
+            (focus)="openOn(item.id)"
+          >
+            {{ i18n.t(item.label) }}
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+        </div>
+      }
+    </nav>
+
+    <div class="actions">
+      <button class="lang" type="button" (click)="i18n.toggle()" aria-label="Switch language">
+        {{ i18n.t('lang.toggle') }}
+      </button>
+      <a href="#contact" class="btn btn--small talk" (click)="goSection('contact', $event)">
+        {{ i18n.t('cta.talk') }}
+      </a>
+      <button class="burger" type="button" aria-label="Menu" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ---------- desktop mega panels ---------- -->
+  @for (item of menu(); track item.id) {
+    @if (openPanel() === item.id) {
+      <div class="mega" (mouseenter)="openOn(item.id)" (mouseleave)="closeSoon()">
+        <div class="container mega__inner" [class.has-cards]="item.cards?.length">
+          <div class="mega__intro">
+            <p class="mega__eyebrow">{{ i18n.t(item.label) }}</p>
+            <p class="mega__text">{{ i18n.t(item.intro) }}</p>
+            <a [href]="'#' + item.section" class="mega__all" (click)="go(item, $event)">
+              {{ i18n.t(item.label) }} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <ul class="mega__links" [class.two-cols]="item.links.length > 6">
+            @for (link of item.links; track $index; let i = $index) {
+              <li [style.--d]="i">
+                <a [href]="'#' + (link.section || item.section)" (click)="go(link, $event)">
+                  <span class="mega__dot" aria-hidden="true"></span>
+                  <span>
+                    <strong>{{ linkText(link) }}</strong>
+                    @if (linkHint(link)) { <small>{{ linkHint(link) }}</small> }
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+
+          @if (item.cards?.length) {
+            <div class="mega__cards">
+              @if (item.cardsTitle) { <p class="mega__eyebrow">{{ i18n.t(item.cardsTitle) }}</p> }
+              <div class="cards cards--{{ item.cards![0].imageStyle }}">
+                @for (card of item.cards!; track $index; let i = $index) {
+                  <a class="card" [href]="'#' + card.section" (click)="go(card, $event)" [style.--d]="i + item.links.length">
+                    <span class="card__img card__img--{{ card.imageStyle }}">
+                      <img [src]="card.image" alt="" loading="lazy" />
+                    </span>
+                    <span class="card__text">
+                      <strong>{{ linkText(card) }}</strong>
+                      @if (linkHint(card)) { <small>{{ linkHint(card) }}</small> }
+                    </span>
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+
+  <!-- ---------- mobile drawer ---------- -->
+  <div class="drawer" [attr.aria-hidden]="!menuOpen()">
+    <div class="drawer__inner">
+      @for (item of menu(); track item.id; let i = $index) {
+        <div class="acc" [class.is-open]="mobileSection() === item.id" [style.--d]="i">
+          <button type="button" class="acc__head" (click)="toggleMobileSection(item.id)" [attr.aria-expanded]="mobileSection() === item.id">
+            <span>{{ i18n.t(item.label) }}</span>
+            <span class="acc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc__body">
+            <div>
+              @for (link of item.links; track $index) {
+                <a [href]="'#' + (link.section || item.section)" (click)="go(link, $event)">{{ linkText(link) }}</a>
+              }
+              @for (card of item.cards ?? []; track $index) {
+                @if (card.imageStyle !== 'cover') {
+                  <a [href]="'#' + card.section" class="with-img" (click)="go(card, $event)">
+                    <span class="card__img card__img--{{ card.imageStyle }}"><img [src]="card.image" alt="" loading="lazy" /></span>
+                    {{ linkText(card) }}
+                  </a>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      }
+      <a href="#contact" class="btn btn--full drawer__cta" (click)="goSection('contact', $event)">
+        {{ i18n.t('cta.talk') }}
+      </a>
+    </div>
+  </div>
+</header>
+
+@if (openPanel()) {
+  <div class="scrim" (click)="closeAll()" aria-hidden="true"></div>
+}

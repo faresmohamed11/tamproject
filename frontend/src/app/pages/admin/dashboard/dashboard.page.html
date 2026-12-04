@@ -1,0 +1,127 @@
+<!-- ---------- top bar ---------- -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <a routerLink="/" class="brand">
+      <img src="images/site/tam-logo.webp" alt="TAM Holding Group" />
+    </a>
+    <h1>{{ i18n.t('admin.title') }}</h1>
+    <div class="actions">
+      <span class="who" dir="ltr">{{ auth.email() }}</span>
+      <button type="button" class="ghost" (click)="i18n.toggle()">{{ i18n.t('lang.toggle') }}</button>
+      <button type="button" class="ghost" (click)="auth.logout()">{{ i18n.t('admin.logout') }}</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ---------- stat cards (also act as status filter) ---------- -->
+  <section class="stats">
+    <button type="button" class="stat" [class.is-active]="status() === ''" (click)="filterStatus('')">
+      <span>{{ i18n.t('admin.total') }}</span>
+      <strong>{{ stats()?.total ?? '–' }}</strong>
+    </button>
+    @for (s of statuses; track s) {
+      <button type="button" class="stat stat--{{ s }}" [class.is-active]="status() === s" (click)="filterStatus(s)">
+        <span><i class="dot"></i>{{ i18n.t(statusLabel(s)) }}</span>
+        <strong>{{ stats()?.byStatus?.[s] ?? 0 }}</strong>
+      </button>
+    }
+  </section>
+
+  <!-- ---------- toolbar ---------- -->
+  <section class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <input type="search" [value]="q()" (input)="search($any($event.target).value)" [placeholder]="i18n.t('admin.search')" />
+    </label>
+    <select [value]="type()" (change)="filterType($any($event.target).value)">
+      <option value="">{{ i18n.t('admin.allTypes') }}</option>
+      @for (t of types; track t) {
+        <option [value]="t">{{ i18n.t(typeLabel(t)) }} ({{ stats()?.byType?.[t] ?? 0 }})</option>
+      }
+    </select>
+  </section>
+
+  <!-- ---------- list + details ---------- -->
+  <section class="layout" [class.has-selection]="selected()">
+    <div class="list">
+      @if (loading() && !items().length) {
+        <p class="empty">{{ i18n.t('admin.loading') }}</p>
+      } @else if (!items().length) {
+        <p class="empty">{{ i18n.t('admin.empty') }}</p>
+      }
+
+      @for (item of items(); track item._id) {
+        <button type="button" class="row" [class.is-active]="item._id === selectedId()" [class.is-new]="item.status === 'new'" (click)="select(item)">
+          <span class="avatar">{{ initials(item.name) }}</span>
+          <span class="row__main">
+            <span class="row__top">
+              <strong>{{ item.name }}</strong>
+              <time>{{ date(item.createdAt) }}</time>
+            </span>
+            <span class="row__meta">
+              <span class="badge badge--{{ item.status }}">{{ i18n.t(statusLabel(item.status)) }}</span>
+              <span class="type">{{ i18n.t(typeLabel(item.type)) }}</span>
+              @if (item.company) { <span class="company">· {{ item.company }}</span> }
+            </span>
+            <span class="row__msg" dir="auto">{{ item.message }}</span>
+          </span>
+        </button>
+      }
+
+      @if (pages() > 1) {
+        <nav class="pager">
+          <button type="button" (click)="goTo(page() - 1)" [disabled]="page() === 1">{{ i18n.t('admin.prev') }}</button>
+          <span>{{ i18n.t('admin.page') }} {{ page() }} {{ i18n.t('admin.of') }} {{ pages() }}</span>
+          <button type="button" (click)="goTo(page() + 1)" [disabled]="page() === pages()">{{ i18n.t('admin.next') }}</button>
+        </nav>
+      }
+    </div>
+
+    <aside class="detail">
+      @if (selected(); as s) {
+        <div class="detail__inner">
+          <button type="button" class="back" (click)="selectedId.set(null)">{{ i18n.t('admin.back') }}</button>
+
+          <div class="detail__head">
+            <span class="avatar avatar--lg">{{ initials(s.name) }}</span>
+            <div>
+              <h2>{{ s.name }}</h2>
+              @if (s.company) { <p class="muted">{{ s.company }}</p> }
+            </div>
+          </div>
+
+          <dl class="facts">
+            <div><dt>{{ i18n.t('admin.email') }}</dt><dd><a [href]="'mailto:' + s.email" dir="ltr">{{ s.email }}</a></dd></div>
+            @if (s.phone) {
+              <div><dt>{{ i18n.t('f.phone') }}</dt><dd><a [href]="'tel:' + s.phone" dir="ltr">{{ s.phone }}</a></dd></div>
+            }
+            <div><dt>{{ i18n.t('f.type') }}</dt><dd>{{ i18n.t(typeLabel(s.type)) }}</dd></div>
+            <div><dt>{{ i18n.t('admin.received') }}</dt><dd>{{ date(s.createdAt, true) }}</dd></div>
+          </dl>
+
+          <div class="message" dir="auto">{{ s.message }}</div>
+
+          <div class="status-switch">
+            <span class="muted">{{ i18n.t('admin.markAs') }}</span>
+            @for (st of statuses; track st) {
+              <button type="button" class="badge badge--{{ st }}" [class.is-active]="s.status === st" (click)="setStatus(s, st)">
+                {{ i18n.t(statusLabel(st)) }}
+              </button>
+            }
+          </div>
+
+          <div class="detail__actions">
+            <a class="btn" [href]="mailto(s)" (click)="setStatus(s, 'replied')">{{ i18n.t('admin.reply') }}</a>
+            @if (s.phone) {
+              <a class="btn btn--ghost" [href]="whatsapp(s)" target="_blank" rel="noopener">{{ i18n.t('admin.whatsapp') }}</a>
+            }
+            <button type="button" class="danger" (click)="remove(s)">{{ i18n.t('admin.delete') }}</button>
+          </div>
+        </div>
+      } @else {
+        <p class="empty">{{ i18n.t('admin.select') }}</p>
+      }
+    </aside>
+  </section>
+</main>

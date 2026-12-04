@@ -1,0 +1,22 @@
+{
+  "name": "tam-holding-mean",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TAM Holding Group website - MEAN stack (MongoDB, Express, Angular, Node)",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "render-build": "npm install --prefix backend --omit=dev && npm install --prefix frontend --include=dev && npm run build --prefix frontend",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev --prefix backend\" \"npm start --prefix frontend\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm start --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "start": "npm start --prefix backend",
+    "seed": "npm run seed --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

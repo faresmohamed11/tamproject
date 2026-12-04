@@ -1,0 +1,49 @@
+<section class="hero" id="top">
+  <div class="bg" aria-hidden="true">
+    <!-- brand film; the poster shows until the video has loaded -->
+    <video #video class="media" muted loop playsinline preload="none" poster="images/site/hero-poster.jpg"></video>
+    <span class="blob blob--1" [style.--mx]="mx() * 0.6" [style.--my]="my() * 0.6"></span>
+    <span class="blob blob--2" [style.--mx]="mx() * 1.2" [style.--my]="my() * 1.2"></span>
+    <span class="spot" [style.--mx]="mx()" [style.--my]="my()"></span>
+  </div>
+
+  <div class="container content">
+    <p class="eyebrow" appReveal>
+      <span class="live" aria-hidden="true"></span>{{ i18n.t('hero.eyebrow') }}
+    </p>
+
+    <h1 class="title" [class.is-ready]="ready()" [attr.aria-label]="plainTitle()">
+      @for (word of words(); track $index) {
+        <span class="word" aria-hidden="true"><span [style.--w]="$index"><span [class.accent]="word.accent">{{ word.text }}</span>{{ word.tail }}</span></span>{{ ' ' }}
+      }
+    </h1>
+
+    <p class="lead" appReveal [revealIndex]="5">{{ i18n.t('hero.lead') }}</p>
+
+    <div class="ctas" appReveal [revealIndex]="6">
+      <a href="#companies" class="btn">
+        {{ i18n.t('hero.cta1') }}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+      </a>
+      <a href="#profile" class="btn btn--ghost">{{ i18n.t('hero.cta2') }}</a>
+    </div>
+  </div>
+
+  <!-- glass strip with the key numbers -->
+  <div class="container strip-wrap">
+    <div class="strip" appReveal [revealIndex]="7">
+      <div class="stat"><strong><span [appCountUp]="15"></span>+</strong><span>{{ i18n.t('stats.years') }}</span></div>
+      <div class="stat"><strong><span [appCountUp]="6"></span></strong><span>{{ i18n.t('stats.subs') }}</span></div>
+      <div class="stat"><strong><span [appCountUp]="1000"></span>+</strong><span>{{ i18n.t('stats.people') }}</span></div>
+      <div class="stat"><strong><span [appCountUp]="20"></span>+</strong><span>{{ i18n.t('stats.projects') }}</span></div>
+      <button type="button" class="play" (click)="toggleVideo()" [attr.aria-label]="playing() ? i18n.t('hero.pause') : i18n.t('hero.play')">
+        @if (playing()) {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z" /></svg>
+        }
+        <span>{{ playing() ? i18n.t('hero.pause') : i18n.t('hero.play') }}</span>
+      </button>
+    </div>
+  </div>
+</section>

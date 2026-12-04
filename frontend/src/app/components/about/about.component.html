@@ -1,0 +1,47 @@
+<section class="section" id="about">
+  <div class="container about">
+    <div class="intro">
+      <p class="eyebrow" appReveal>{{ i18n.t('about.eyebrow') }}</p>
+      <h2 class="h2" appReveal><app-accent [text]="i18n.t('about.title')" /></h2>
+      <p class="muted" appReveal>{{ i18n.t('about.text') }}</p>
+      <p class="muted" appReveal>{{ i18n.t('about.text2') }}</p>
+    </div>
+
+    <figure class="photo" appReveal>
+      <img src="images/site/about-room.jpg" alt="TAM Holding Group boardroom, Lusail Marina" loading="lazy" width="1600" height="900" />
+    </figure>
+  </div>
+
+  <div class="container cards">
+    <article class="card" appReveal appGlow>
+      <span class="icon-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>
+      </span>
+      <h3>{{ i18n.t('about.vision') }}</h3>
+      <p>{{ i18n.t('about.visionText') }}</p>
+    </article>
+
+    <article class="card" appReveal [revealIndex]="1" appGlow>
+      <span class="icon-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></svg>
+      </span>
+      <h3>{{ i18n.t('about.mission') }}</h3>
+      <p>{{ i18n.t('about.missionText') }}</p>
+    </article>
+  </div>
+</section>
+
+<!-- Values: an endless strip. The list is printed twice so the loop has no gap. -->
+<section class="values" aria-label="Our values">
+  <div class="marquee">
+    <div class="track">
+      @for (copy of [0, 1]; track copy) {
+        <ul [attr.aria-hidden]="copy === 1 ? 'true' : null">
+          @for (v of values; track v) {
+            <li>{{ i18n.t(v) }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

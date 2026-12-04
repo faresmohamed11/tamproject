@@ -1,0 +1,9 @@
+node_modules/
+.env
+dist/
+.angular/
+
+# logs / editor
+*.log
+.vscode/
+.DS_Store

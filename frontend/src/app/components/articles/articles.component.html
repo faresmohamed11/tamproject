@@ -1,0 +1,76 @@
+<section class="section" id="articles">
+  <div class="container articles">
+    <div class="head">
+      <p class="eyebrow" appReveal>{{ i18n.t('articles.eyebrow') }}</p>
+      <h2 class="h2" appReveal><app-accent [text]="i18n.t('articles.title')" /></h2>
+      <p class="muted" appReveal>{{ i18n.t('articles.text') }}</p>
+    </div>
+
+    <ol class="list" (mouseleave)="hovered.set(null)">
+      @for (a of articles(); track a.slug; let i = $index) {
+        <li appReveal [revealIndex]="i">
+          <button type="button" class="row" [id]="'article-' + a.slug" (click)="open(a)" (mouseenter)="hovered.set(a)">
+            <span class="num">0{{ i + 1 }}</span>
+            <span class="text">
+              <span class="kind">{{ i18n.pick(a.kind) }}</span>
+              <span class="title">{{ i18n.pick(a.title) }}</span>
+              <span class="excerpt">{{ i18n.pick(a.excerpt) }}</span>
+            </span>
+            <span class="go" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <!-- image preview that floats next to the mouse -->
+  <div class="preview" [class.is-on]="hovered()" [style.transform]="'translate3d(' + px() + 'px,' + py() + 'px,0)'" aria-hidden="true">
+    @for (a of articles(); track a.slug) {
+      <img [src]="a.image" alt="" [class.is-active]="hovered()?.slug === a.slug" loading="lazy" />
+    }
+  </div>
+</section>
+
+<!-- full article popup -->
+<dialog #dialog class="dialog article-dialog" (click)="onDialogClick($event)" (close)="selected.set(null)">
+  @if (selected(); as a) {
+    <button type="button" class="dialog__close" (click)="close()" aria-label="Close">✕</button>
+    <header class="a-hero">
+      <img [src]="a.image" alt="" />
+      <div class="a-hero__text">
+        <p class="eyebrow">{{ i18n.pick(a.kind) }}</p>
+        <h3>{{ i18n.pick(a.title) }}</h3>
+        <p class="lead">{{ i18n.pick(a.lead) }}</p>
+      </div>
+    </header>
+
+    <div class="a-body">
+      @for (b of blocks(a); track $index) {
+        @if (b.h) {
+          <h4>{{ b.h }}</h4>
+        } @else if (b.p) {
+          <p>{{ b.p }}</p>
+        } @else if (b.quote) {
+          <blockquote>{{ b.quote }}</blockquote>
+        } @else if (b.ol) {
+          <ol class="objectives">
+            @for (item of b.ol; track $index) {
+              <li><span>{{ ($index + 1).toString().padStart(2, '0') }}</span>{{ item }}</li>
+            }
+          </ol>
+        } @else if (b.cards) {
+          <div class="a-cards">
+            @for (c of b.cards; track $index) {
+              <div class="a-card">
+                <strong>{{ c[0] }}</strong>
+                <p>{{ c[1] }}</p>
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
+  }
+</dialog>

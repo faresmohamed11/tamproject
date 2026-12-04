@@ -1,0 +1,21 @@
+# Render blueprint: one web service runs Express, which also serves the built Angular site.
+# Database: MongoDB Atlas (paste its connection string as MONGO_URI in the Render dashboard).
+services:
+  - type: web
+    name: tam-holding
+    runtime: node
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22.11.0"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
