@@ -115,7 +115,25 @@ Images live in `frontend/public/images/`, the corporate profile PDF in `frontend
 The brand film is in `frontend/public/media/`.
 
 
-## Deployment (Render + MongoDB Atlas)
+## Deployment (Vercel + MongoDB Atlas) — free, no card
+
+Vercel serves the built Angular site as static files and runs Express as one
+serverless function (`api/index.js`, which reuses `backend/src/app.js`). `vercel.json` holds the
+install/build commands and sends every `/api/*` request to that function.
+
+1. **Database**: create a free M0 cluster on MongoDB Atlas, add a database user, allow network access `0.0.0.0/0`, and copy the connection string (`mongodb+srv://USER:PASS@.../tam_holding`).
+2. **Load content into Atlas** (from your machine, once):
+   ```
+   cd backend
+   $env:MONGO_URI="mongodb+srv://..."; npm run seed      # PowerShell
+   ```
+   This also creates the admin user from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env`.
+3. **Vercel**: Add New → Project → import this GitHub repo (leave Framework/Root as they are; `vercel.json` sets the rest).
+   Environment variables: `MONGO_URI` (Atlas string), `JWT_SECRET` (64+ random chars:
+   `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`), `JWT_EXPIRES_IN` = `8h`.
+4. Every `git push` to `main` redeploys automatically.
+
+## Deployment (Render + MongoDB Atlas) — alternative
 
 1. **Database**: create a free cluster on MongoDB Atlas, add a database user, allow network access `0.0.0.0/0`, and copy the connection string (`mongodb+srv://.../tam_holding`).
 2. **Load content into Atlas** (from your machine, once):

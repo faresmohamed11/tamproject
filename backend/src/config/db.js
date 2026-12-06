@@ -1,20 +1,29 @@
 const mongoose = require("mongoose");
 
-async function connectDB() {
+// One shared connection. On Vercel each request may run in a fresh function,
+// but a "warm" function is reused: keeping the promise here means we connect
+// once and every later request reuses the same connection.
+let connecting = null;
+
+function connectDB() {
   const uri = process.env.MONGO_URI;
   if (!uri) {
-    console.error("MONGO_URI is missing. Copy .env.example to .env and fill it in.");
-    process.exit(1);
+    return Promise.reject(new Error("MONGO_URI is missing. Copy .env.example to .env and fill it in."));
   }
 
-  try {
-    await mongoose.connect(uri);
-    console.log(`MongoDB connected: ${mongoose.connection.name}`);
-  } catch (err) {
-    console.error("Could not connect to MongoDB. Is the MongoDB service running?");
-    console.error(err.message);
-    process.exit(1);
+  if (!connecting) {
+    connecting = mongoose
+      .connect(uri, { serverSelectionTimeoutMS: 10000 })
+      .then((conn) => {
+        console.log(`MongoDB connected: ${conn.connection.name}`);
+        return conn;
+      })
+      .catch((err) => {
+        connecting = null; // let the next request try again
+        throw err;
+      });
   }
+  return connecting;
 }
 
 module.exports = connectDB;

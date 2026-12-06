@@ -11,7 +11,13 @@ async function start() {
     console.error("JWT_SECRET is missing or too short (min 32 chars). Check backend/.env");
     process.exit(1);
   }
-  await connectDB();
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error("Could not connect to MongoDB. Is the MongoDB service running?");
+    console.error(err.message);
+    process.exit(1);
+  }
   app.listen(PORT, () => {
     console.log(`API running on http://localhost:${PORT}`);
   });
