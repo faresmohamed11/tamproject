@@ -39,7 +39,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
       gap: 40px;
       padding: clamp(36px, 6vw, 72px);
       border-radius: 32px;
-      background: linear-gradient(135deg, #1b1220, #0d2030);
+      background: linear-gradient(135deg, #0b1640, #05070f);
       border: 1px solid var(--line);
       overflow: hidden;
       isolation: isolate;
@@ -49,7 +49,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
       position: absolute;
       inset: -40%;
       z-index: -1;
-      background: conic-gradient(from 0deg, transparent, rgba(138, 21, 56, 0.5), transparent 30%, rgba(212, 175, 106, 0.35), transparent 60%);
+      background: conic-gradient(from 0deg, transparent, rgba(0, 194, 255, 0.5), transparent 30%, rgba(59, 108, 255, 0.35), transparent 60%);
       animation: spin 14s linear infinite;
       filter: blur(60px);
     }

@@ -22,7 +22,7 @@ const ICONS: Record<string, string> = {
   selector: 'app-sectors',
   imports: [AccentTextComponent, RevealDirective, GlowDirective],
   template: `
-    <section class="section" id="sectors">
+    <section class="section section--light" id="sectors">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow" appReveal>{{ i18n.t('sectors.eyebrow') }}</p>
@@ -48,27 +48,62 @@ const ICONS: Record<string, string> = {
     </section>
   `,
   styles: `
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .sector { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    /* Bento grid: 4 columns; the 1st, every 6th and the last card are wide (span 2) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 16px;
+    }
+    .sector { min-height: 250px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .sector:first-child,
+    .sector:nth-child(6n),
+    .sector:last-child { grid-column: span 2; }
     .sector:hover { transform: translateY(-4px); }
-    .sector:hover .icon-box { background: var(--gold); }
-    .sector:hover .icon-box svg { stroke: var(--bg); }
-    .icon-box { transition: background 0.4s var(--ease); margin-bottom: 6px; }
+    .icon-box { margin-bottom: auto; background: #e8eeff; transition: background 0.4s var(--ease); }
     .icon-box svg { transition: stroke 0.4s var(--ease); }
-    h3 { font-size: 20px; }
-    p { color: var(--muted); font-size: 15px; line-height: 1.6; flex: 1; }
+    .sector:hover .icon-box { background: var(--accent); }
+    .sector:hover .icon-box svg { stroke: #ffffff; }
+    h3 { font-size: 24px; margin-top: 24px; }
+    p { color: var(--muted); font-size: 15px; line-height: 1.6; }
     .chip {
       align-self: flex-start;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
-      background: rgba(212, 175, 106, 0.12);
-      color: var(--gold-2);
+      font-weight: 600;
+      background: rgba(59, 108, 255, 0.1);
+      color: var(--accent);
     }
     .chip--soon { background: var(--surface-2); color: var(--muted); }
-    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+    /* first card: dark with blue glow */
+    .sector:first-child {
+      --muted: #a7b2c8;
+      color: #ffffff;
+      border-color: transparent;
+      background: radial-gradient(420px 280px at 90% 0%, rgba(59, 108, 255, 0.7), transparent 70%), #0a0f1c;
+    }
+    /* last card: blue gradient */
+    .sector:last-child {
+      --muted: #dce6ff;
+      color: #ffffff;
+      border-color: transparent;
+      background: linear-gradient(120deg, #2f5be8, #00a8f0);
+    }
+    :is(.sector:first-child, .sector:last-child) .icon-box { background: rgba(255, 255, 255, 0.12); }
+    :is(.sector:first-child, .sector:last-child) .icon-box svg { stroke: #ffffff; }
+    :is(.sector:first-child, .sector:last-child) .chip { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sector:nth-child(6n) { grid-column: auto; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .sector:first-child, .sector:last-child { grid-column: auto; }
+      .sector { min-height: 0; }
+    }
   `,
 })
 export class SectorsComponent {

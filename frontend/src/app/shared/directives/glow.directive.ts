@@ -1,7 +1,7 @@
 import { Directive, ElementRef, inject } from '@angular/core';
 
 /**
- * Golden glow that follows the mouse inside a card.
+ * Blue glow that follows the mouse inside a card.
  * Usage:  <article appGlow>
  * (The glow itself is drawn in styles.css using --gx / --gy)
  */

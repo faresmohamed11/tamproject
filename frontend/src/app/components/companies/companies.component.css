@@ -36,7 +36,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(7, 17, 31, 0.2) 0%, rgba(7, 17, 31, 0.55) 45%, rgba(7, 17, 31, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(5, 7, 15, 0.2) 0%, rgba(5, 7, 15, 0.55) 45%, rgba(5, 7, 15, 0.96) 100%);
 }
 
 .top { display: flex; align-items: flex-start; justify-content: space-between; }
@@ -64,14 +64,14 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(7, 17, 31, 0.4);
+  background: rgba(5, 7, 15, 0.4);
   backdrop-filter: blur(6px);
   transition: transform 0.5s var(--ease), background 0.4s var(--ease), color 0.4s var(--ease);
 }
 :host-context([dir="rtl"]) .arrow { scale: -1 1; }
 .company:hover .arrow {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--bg);
   transform: rotate(-45deg);
 }
@@ -82,7 +82,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
 }
 :host-context([lang="ar"]) .tag { letter-spacing: 0; text-transform: none; font-size: 13px; }
 .name { font-size: 26px; font-weight: 800; line-height: 1.2; }
@@ -148,12 +148,12 @@
   height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(7, 17, 31, 0.6);
+  background: rgba(5, 7, 15, 0.6);
   color: #fff;
   font-size: 16px;
   cursor: pointer;
 }
-.close:hover { background: var(--gold); color: var(--bg); }
+.close:hover { background: var(--accent); color: var(--bg); }
 .panel__title {
   position: absolute;
   bottom: 0;
@@ -166,7 +166,7 @@
 .panel__title h3 { font-size: clamp(26px, 4vw, 36px); }
 
 .panel__body { padding: 28px 32px 36px; display: grid; gap: 20px; }
-.lead { font-size: 20px; font-weight: 700; color: var(--gold-2); }
+.lead { font-size: 20px; font-weight: 700; color: var(--accent-2); }
 
 .facts { display: flex; flex-wrap: wrap; gap: 12px; }
 .fact {
@@ -176,14 +176,14 @@
   border-radius: 16px;
   background: var(--surface-2);
 }
-.fact strong { font: 800 28px/1.1 var(--font-latin); color: var(--gold-2); }
+.fact strong { font: 800 28px/1.1 var(--font-latin); color: var(--accent-2); }
 .fact strong.small { font: 700 16px/1.6 var(--font); }
 .fact span { font-size: 13px; color: var(--muted); }
 
 .statement {
   margin: 0;
   padding: 20px 24px;
-  border-inline-start: 3px solid var(--gold);
+  border-inline-start: 3px solid var(--accent);
   background: var(--surface);
   border-radius: 0 16px 16px 0;
   font-size: 16px;
@@ -195,7 +195,7 @@
   margin-bottom: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }

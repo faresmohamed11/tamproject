@@ -7,7 +7,7 @@ export interface TextPart {
 
 /**
  * Splits "Building the *next* generation" into parts, so words between
- * *stars* can get the gold italic style:
+ * *stars* can get the accent style:
  *   @for (part of title | accent; track $index) { <span [class.accent]="part.accent">{{ part.text }}</span> }
  */
 @Pipe({ name: 'accent' })

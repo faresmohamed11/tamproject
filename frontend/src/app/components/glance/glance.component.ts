@@ -18,7 +18,7 @@ interface Country {
   selector: 'app-glance',
   imports: [AccentTextComponent, RevealDirective],
   template: `
-    <section class="section section--alt" id="glance">
+    <section class="section section--alt section--grid" id="glance">
       <div class="container glance">
         <div class="head">
           <p class="eyebrow" appReveal>{{ i18n.t('glance.eyebrow') }}</p>
@@ -78,8 +78,8 @@ interface Country {
       isolation: isolate;
       transition: border-color 0.4s var(--ease), transform 0.5s var(--ease);
     }
-    .country:hover { border-color: rgba(212, 175, 106, 0.4); transform: translateY(-4px); }
-    .country--hq { border-color: rgba(212, 175, 106, 0.35); }
+    .country:hover { border-color: rgba(59, 108, 255, 0.4); transform: translateY(-4px); }
+    .country--hq { border-color: rgba(59, 108, 255, 0.35); }
     .bg {
       position: absolute;
       inset: 0;
@@ -95,17 +95,17 @@ interface Country {
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(180deg, rgba(11, 24, 40, 0.3), rgba(11, 24, 40, 0.95) 70%);
+      background: linear-gradient(180deg, rgba(10, 14, 26, 0.3), rgba(10, 14, 26, 0.95) 70%);
     }
     .country--hq:hover .bg { transform: scale(1.06); opacity: 0.45; }
     .country__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
     .num { font: 700 13px var(--font-latin); color: var(--muted); letter-spacing: 0.1em; }
-    .pin { position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+    .pin { position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
     .pin span {
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      border: 1px solid var(--gold);
+      border: 1px solid var(--accent);
       animation: ping 2.2s var(--ease) infinite;
     }
     .country:not(.country--hq) .pin { background: var(--muted); }
@@ -125,7 +125,7 @@ interface Country {
       cursor: pointer;
       transition: transform 0.4s var(--ease), box-shadow 0.4s;
     }
-    .logo:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 10px 24px -8px rgba(212, 175, 106, 0.7); }
+    .logo:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 10px 24px -8px rgba(59, 108, 255, 0.7); }
     .logo img { width: 100%; height: 100%; object-fit: contain; }
     .count {
       align-self: flex-start;
@@ -134,8 +134,8 @@ interface Country {
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      background: rgba(212, 175, 106, 0.12);
-      color: var(--gold-2);
+      background: rgba(59, 108, 255, 0.12);
+      color: var(--accent-2);
     }
     @media (max-width: 1024px) {
       .countries { grid-template-columns: 1fr 1fr; }

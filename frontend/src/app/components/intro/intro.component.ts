@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 
 /**
- * Opening animation: the logo appears, a gold line fills, then the curtain lifts.
+ * Opening animation: the logo appears, a blue line fills, then the curtain lifts.
  * Shown once per browser session, skipped for "reduce motion" users.
  */
 @Component({
@@ -24,7 +24,7 @@ import { Component, OnInit, signal } from '@angular/core';
       display: grid;
       place-items: center;
       background:
-        radial-gradient(800px 500px at 50% 45%, rgba(138, 21, 56, 0.35), transparent 70%),
+        radial-gradient(800px 500px at 50% 45%, rgba(0, 194, 255, 0.35), transparent 70%),
         #050c17;
       transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1);
       clip-path: inset(0 0 0 0);
@@ -45,7 +45,7 @@ import { Component, OnInit, signal } from '@angular/core';
     .line span {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, var(--maroon), var(--gold), var(--gold-2));
+      background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-2));
       transform: scaleX(0);
       transform-origin: left;
       animation: fill 1.1s var(--ease) 0.4s forwards;

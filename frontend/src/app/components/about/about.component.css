@@ -26,7 +26,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(7, 17, 31, 0.6));
+  background: linear-gradient(180deg, transparent 50%, rgba(5, 7, 15, 0.6));
 }
 
 .cards {
@@ -66,13 +66,13 @@
   -webkit-text-stroke: 1px rgba(234, 240, 247, 0.4);
   transition: color 0.3s var(--ease);
 }
-.track li:hover { color: var(--gold-2); -webkit-text-stroke-color: transparent; }
+.track li:hover { color: var(--accent-2); -webkit-text-stroke-color: transparent; }
 .track li::after {
   content: "";
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 

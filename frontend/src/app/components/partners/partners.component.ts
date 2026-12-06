@@ -8,7 +8,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   selector: 'app-partners',
   imports: [AccentTextComponent, RevealDirective],
   template: `
-    <section class="section" id="partners">
+    <section class="section section--light" id="partners">
       <div class="container head">
         <p class="eyebrow" appReveal>{{ i18n.t('partners.eyebrow') }}</p>
         <h2 class="h2" appReveal><app-accent [text]="i18n.t('partners.title')" /></h2>
@@ -57,13 +57,14 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
       margin-inline-end: 20px;
       padding: 16px 24px;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.94);
+      background: #ffffff;
+      border: 1px solid var(--line);
       overflow: hidden;
       transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
     }
     /* light-coloured logos sit on a dark chip */
-    li.dark { background: #13233a; border: 1px solid var(--line); }
-    li:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -16px rgba(212, 175, 106, 0.6); }
+    li.dark { background: #121a2e; border: 1px solid var(--line); }
+    li:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -16px rgba(59, 108, 255, 0.6); }
     li img {
       width: 100%;
       height: 100%;

@@ -40,7 +40,7 @@ import { LanguageService } from '../../core/i18n/language.service';
       color: var(--muted);
       transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
     }
-    .socials a:hover { color: var(--gold-2); border-color: var(--gold); }
+    .socials a:hover { color: var(--accent-2); border-color: var(--accent); }
     .bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
     .bottom .muted { font-size: 13px; }
     .to-top {
@@ -50,7 +50,7 @@ import { LanguageService } from '../../core/i18n/language.service';
       border: 1px solid var(--line);
       transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.4s var(--ease);
     }
-    .to-top:hover { background: var(--gold); color: var(--bg); transform: translateY(-4px); }
+    .to-top:hover { background: var(--accent); color: var(--bg); transform: translateY(-4px); }
     @media (max-width: 600px) {
       .brand { flex-direction: column; align-items: flex-start; }
     }

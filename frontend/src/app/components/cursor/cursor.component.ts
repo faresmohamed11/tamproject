@@ -1,7 +1,7 @@
 import { Component, ElementRef, NgZone, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
 
 /**
- * Custom cursor for mouse users: a small gold dot plus a ring that follows
+ * Custom cursor for mouse users: a small blue dot plus a ring that follows
  * it smoothly and grows over links and buttons.
  * Runs outside Angular (NgZone) so moving the mouse never triggers change detection.
  */
@@ -23,20 +23,20 @@ import { Component, ElementRef, NgZone, OnDestroy, OnInit, inject, viewChild } f
       opacity: 0;
       transition: opacity 0.3s, width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background 0.35s, border-color 0.35s;
     }
-    .dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--gold-2); }
+    .dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent-2); }
     .ring {
       width: 38px;
       height: 38px;
       margin: -19px 0 0 -19px;
-      border: 1px solid rgba(242, 220, 170, 0.6);
+      border: 1px solid rgba(127, 166, 255, 0.6);
       mix-blend-mode: difference;
     }
     .ring.is-hover {
       width: 56px;
       height: 56px;
       margin: -28px 0 0 -28px;
-      background: rgba(242, 220, 170, 0.08);
-      border-color: var(--gold);
+      background: rgba(127, 166, 255, 0.08);
+      border-color: var(--accent);
       mix-blend-mode: normal;
     }
     .ring.is-down { width: 28px; height: 28px; margin: -14px 0 0 -14px; }

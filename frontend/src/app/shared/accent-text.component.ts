@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { AccentPipe } from './pipes/accent.pipe';
 
 /**
- * Prints a title where words between *stars* get the gold italic accent.
+ * Prints a title where words between *stars* get the blue gradient accent.
  * Usage: <h2 class="h2"><app-accent [text]="i18n.t('about.title')" /></h2>
  */
 @Component({

@@ -9,10 +9,10 @@
 .progress span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--maroon), var(--gold), var(--gold-2));
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-2));
   transform-origin: left;
   transform: scaleX(0);
-  box-shadow: 0 0 12px rgba(212, 175, 106, 0.8);
+  box-shadow: 0 0 12px rgba(59, 108, 255, 0.8);
 }
 :host-context([dir="rtl"]) .progress span { transform-origin: right; }
 
@@ -24,25 +24,37 @@
   transition: transform 0.5s var(--ease), background 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 .header.is-hidden { transform: translateY(-100%); }
-.header.is-scrolled,
 .header.panel-open {
-  background: rgba(7, 17, 31, 0.78);
+  background: rgba(5, 7, 15, 0.85);
   backdrop-filter: saturate(160%) blur(18px);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
-  box-shadow: 0 1px 0 var(--line);
 }
+/* the bar is a floating glass pill */
 .bar {
-  height: var(--header-h);
+  height: calc(var(--header-h) - 14px);
+  margin-top: 14px;
+  padding-inline: 20px 10px;
   display: flex;
   align-items: center;
   gap: 24px;
-  transition: height 0.4s var(--ease);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  transition: height 0.4s var(--ease), background 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
-.is-scrolled .bar { height: 66px; }
+/* after scrolling (also over light sections) the pill turns dark */
+.is-scrolled .bar,
+.panel-open .bar {
+  height: 58px;
+  background: rgba(5, 7, 15, 0.8);
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+}
 
 .logo { display: inline-flex; align-items: center; flex-shrink: 0; }
-.logo img { height: 52px; width: auto; transition: height 0.4s var(--ease), transform 0.4s var(--ease); }
-.is-scrolled .logo img { height: 44px; }
+.logo img { height: 44px; width: auto; transition: height 0.4s var(--ease), transform 0.4s var(--ease); }
+.is-scrolled .logo img { height: 38px; }
 .logo:hover img { transform: scale(1.04); }
 
 /* ---------- desktop nav ---------- */
@@ -62,13 +74,13 @@
   transition: color 0.3s var(--ease), background 0.3s var(--ease);
 }
 .nav__btn::after {
-  /* gold underline that grows from the centre */
+  /* blue underline that grows from the centre */
   content: "";
   position: absolute;
   inset-inline: 16px;
   bottom: 4px;
   height: 1.5px;
-  background: var(--gold);
+  background: var(--accent);
   transform: scaleX(0);
   transition: transform 0.4s var(--ease);
 }
@@ -85,7 +97,7 @@
   stroke-width: 2;
   transition: transform 0.4s var(--ease);
 }
-.nav__btn.is-open .chev { transform: rotate(180deg); color: var(--gold); }
+.nav__btn.is-open .chev { transform: rotate(180deg); color: var(--accent); }
 
 .actions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .nav + .actions { margin-inline-start: 0; }
@@ -99,18 +111,18 @@
   cursor: pointer;
   transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
 }
-.lang:hover { border-color: var(--gold); background: rgba(212, 175, 106, 0.08); }
+.lang:hover { border-color: var(--accent); background: rgba(59, 108, 255, 0.08); }
 
 /* ---------- mega panel ---------- */
 .mega {
   position: absolute;
   inset-inline: 0;
   top: 100%;
-  background: rgba(9, 20, 35, 0.96);
+  background: rgba(8, 11, 22, 0.96);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid rgba(212, 175, 106, 0.25);
+  border-bottom: 1px solid rgba(59, 108, 255, 0.25);
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
   animation: megaIn 0.45s var(--ease);
   transform-origin: top;
@@ -133,7 +145,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
 }
 :host-context([lang="ar"]) .mega__eyebrow { letter-spacing: 0; font-size: 14px; }
 .mega__text { color: var(--muted); font-size: 15px; line-height: 1.7; }
@@ -143,7 +155,7 @@
   margin-top: 18px;
   font-weight: 700;
   font-size: 14px;
-  color: var(--gold-2);
+  color: var(--accent-2);
 }
 .mega__all span { transition: transform 0.3s var(--ease); }
 .mega__all:hover span { transform: translateX(5px); }
@@ -179,11 +191,11 @@
   height: 6px;
   margin-top: 9px;
   border-radius: 1px;
-  background: var(--gold);
+  background: var(--accent);
   transform: rotate(45deg);
   transition: transform 0.4s var(--ease), box-shadow 0.3s;
 }
-.mega__links a:hover .mega__dot { transform: rotate(225deg) scale(1.4); box-shadow: 0 0 10px var(--gold); }
+.mega__links a:hover .mega__dot { transform: rotate(225deg) scale(1.4); box-shadow: 0 0 10px var(--accent); }
 
 /* cards column */
 .cards { display: grid; gap: 10px; }
@@ -217,7 +229,7 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: 2px solid rgba(212, 175, 106, 0.5);
+  border: 2px solid rgba(59, 108, 255, 0.5);
 }
 .card__img--photo img { object-fit: cover; object-position: 50% 20%; }
 .card__img--cover {
@@ -258,7 +270,7 @@
   transition: transform 0.45s var(--ease), top 0.45s var(--ease), width 0.45s var(--ease), opacity 0.3s;
 }
 .burger span:nth-child(1) { top: 15px; width: 20px; }
-.burger span:nth-child(2) { top: 22px; width: 14px; background: var(--gold); }
+.burger span:nth-child(2) { top: 22px; width: 14px; background: var(--accent); }
 .burger span:nth-child(3) { top: 29px; width: 18px; }
 .menu-open .burger span:nth-child(1) { top: 22px; width: 20px; transform: rotate(45deg); }
 .menu-open .burger span:nth-child(2) { opacity: 0; }
@@ -279,8 +291,8 @@
     z-index: -1;
     padding: calc(var(--header-h) + 16px) 16px 32px;
     background:
-      radial-gradient(600px 400px at 100% 0%, rgba(138, 21, 56, 0.35), transparent 60%),
-      #07111f;
+      radial-gradient(600px 400px at 100% 0%, rgba(0, 194, 255, 0.35), transparent 60%),
+      #05070f;
     overflow-y: auto;
     clip-path: circle(0% at calc(100% - 40px) 38px);
     visibility: hidden;
@@ -326,7 +338,7 @@
     top: 7px;
     inset-inline: 0;
     height: 2px;
-    background: var(--gold);
+    background: var(--accent);
     transition: transform 0.4s var(--ease);
   }
   .acc__icon::after { transform: rotate(90deg); }

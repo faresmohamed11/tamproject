@@ -27,19 +27,19 @@
   isolation: isolate;
 }
 .row::before {
-  /* gold wash that sweeps in on hover */
+  /* blue wash that sweeps in on hover */
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(212, 175, 106, 0.1), transparent 70%);
+  background: linear-gradient(90deg, rgba(59, 108, 255, 0.1), transparent 70%);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.6s var(--ease);
 }
-:host-context([dir="rtl"]) .row::before { transform-origin: right; background: linear-gradient(-90deg, rgba(212, 175, 106, 0.1), transparent 70%); }
+:host-context([dir="rtl"]) .row::before { transform-origin: right; background: linear-gradient(-90deg, rgba(59, 108, 255, 0.1), transparent 70%); }
 .row:hover::before { transform: scaleX(1); }
-.num { font: 700 14px var(--font-latin); color: var(--gold); letter-spacing: 0.08em; }
+.num { font: 700 14px var(--font-latin); color: var(--accent); letter-spacing: 0.08em; }
 .text { display: grid; gap: 6px; }
 .kind { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 :host-context([lang="ar"]) .kind { letter-spacing: 0; font-size: 13px; }
@@ -50,7 +50,7 @@
   letter-spacing: -0.02em;
   transition: transform 0.5s var(--ease), color 0.4s;
 }
-.row:hover .title { transform: translateX(10px); color: var(--gold-2); }
+.row:hover .title { transform: translateX(10px); color: var(--accent-2); }
 :host-context([dir="rtl"]) .row:hover .title { transform: translateX(-10px); }
 .excerpt { color: var(--muted); font-size: 15px; line-height: 1.65; max-width: 560px; }
 .go {
@@ -64,7 +64,7 @@
 }
 .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
 :host-context([dir="rtl"]) .go svg { scale: -1 1; }
-.row:hover .go { background: var(--gold); border-color: var(--gold); color: var(--bg); transform: rotate(-45deg); }
+.row:hover .go { background: var(--accent); border-color: var(--accent); color: var(--bg); transform: rotate(-45deg); }
 
 /* ---------- floating preview ---------- */
 .preview {
@@ -103,29 +103,29 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 24, 40, 0.2), var(--bg-2) 95%);
+  background: linear-gradient(180deg, rgba(10, 14, 26, 0.2), var(--bg-2) 95%);
 }
 .a-hero__text { position: relative; z-index: 1; padding: 40px 48px 8px; }
 .a-hero h3 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 12px; }
 .a-hero .lead { color: #c5cfdc; font-size: 18px; max-width: 640px; }
 .a-body { padding: 24px 48px 48px; display: grid; gap: 18px; }
-.a-body h4 { font-size: 24px; margin-top: 16px; color: var(--gold-2); }
+.a-body h4 { font-size: 24px; margin-top: 16px; color: var(--accent-2); }
 .a-body > p { color: #c5cfdc; font-size: 17px; line-height: 1.85; }
 .a-body blockquote {
   margin: 8px 0;
   padding: 28px 32px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(138, 21, 56, 0.35), rgba(212, 175, 106, 0.12));
-  border: 1px solid rgba(212, 175, 106, 0.3);
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
+  background: linear-gradient(135deg, rgba(0, 194, 255, 0.35), rgba(59, 108, 255, 0.12));
+  border: 1px solid rgba(59, 108, 255, 0.3);
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(22px, 2.6vw, 30px);
   line-height: 1.4;
 }
 :host-context([lang="ar"]) .a-body blockquote { font-family: inherit; font-style: normal; font-weight: 700; }
 .a-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .a-card { padding: 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
-.a-card strong { display: block; font-size: 17px; margin-bottom: 8px; color: var(--gold-2); }
+.a-card strong { display: block; font-size: 17px; margin-bottom: 8px; color: var(--accent-2); }
 .a-card p { color: var(--muted); font-size: 14.5px; line-height: 1.7; }
 .objectives { display: grid; gap: 10px; counter-reset: none; }
 .objectives li {
@@ -138,7 +138,7 @@
   line-height: 1.7;
   color: #c5cfdc;
 }
-.objectives span { font: 800 20px var(--font-latin); color: var(--gold); }
+.objectives span { font: 800 20px var(--font-latin); color: var(--accent); }
 
 @media (max-width: 1024px) {
   .articles { grid-template-columns: 1fr; }

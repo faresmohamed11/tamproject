@@ -3,30 +3,63 @@
    Each component has its own .css file for its own layout.
    ========================================================= */
 
-:root {
-  --bg: #07111f;
-  --bg-2: #0b1828;
-  --surface: rgba(255, 255, 255, 0.035);
-  --surface-2: rgba(255, 255, 255, 0.06);
-  --line: rgba(255, 255, 255, 0.09);
-  --text: #eaf0f7;
-  --muted: #95a3b8;
-  --gold: #d4af6a;
-  --gold-2: #f2dcaa;
-  --maroon: #8a1538;
-  --teal: #1d6f7a;
+/* Dark theme (the default). Popups (.dialog) always stay dark,
+   even when they sit inside a light section. */
+:root,
+.dialog {
+  --bg: #05070f;
+  --bg-2: #0a0e1a;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #eef2fa;
+  --muted: #a7b2c8;
+  --accent: #3b6cff;      /* main blue */
+  --accent-2: #7fa6ff;    /* light blue: text and numbers on dark */
+  --accent-deep: #1e3fbf; /* dark blue: gradients */
+  --cyan: #00c2ff;
+  --grad-from: #7fa6ff;   /* colours of the *accent* words in titles */
+  --grad-to: #00c2ff;
+  --field-bg: rgba(0, 0, 0, 0.25);
   --danger: #e06c75;
   --success: #5ee38f;
+}
 
+/* Light theme: add class="section--light" to a section.
+   Every component that uses the variables above turns light automatically. */
+.section--light {
+  --bg: #f4f6fa;
+  --bg-2: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --line: #e1e6f0;
+  --text: #0a0f1c;
+  --muted: #5b6478;
+  --accent: #2f5be8;
+  --accent-2: #2f5be8;
+  --grad-from: #2f5be8;
+  --grad-to: #0091d5;
+  --field-bg: #f7f9fc;
+  --danger: #c7353f;
+  --success: #12945a;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--text);
+}
+.section--light .card--glow { box-shadow: 0 1px 2px rgba(10, 15, 28, 0.04); }
+
+:root {
   --radius: 20px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-latin: "Manrope", system-ui, sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif; /* headings */
+  --font-latin: "Space Grotesk", system-ui, sans-serif;            /* numbers */
   --header-h: 76px;
 }
 
 html[lang="ar"] {
-  --font: "IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif;
+  --font: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Arabic", system-ui, sans-serif;
 }
 
 *,
@@ -56,14 +89,14 @@ html.no-scroll { overflow: hidden; } /* while the mobile menu is open */
 
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -0.03em; font-family: var(--font-display); font-weight: 600; }
 html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; }
 p { margin: 0; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
-::selection { background: var(--gold); color: var(--bg); }
+::selection { background: var(--accent); color: var(--bg); }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -75,6 +108,21 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 .section { display: block; padding: clamp(80px, 12vw, 140px) 0; position: relative; }
 .section--alt { background: var(--bg-2); }
+/* faint tech grid behind dark sections */
+.section--grid { isolation: isolate; }
+.section--grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
+}
 .section__head { max-width: 680px; margin-bottom: 56px; }
 .muted { color: var(--muted); }
 
@@ -83,30 +131,37 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
-  font-weight: 700;
+  padding: 7px 14px;
+  border: 1px solid rgba(59, 108, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(59, 108, 255, 0.08);
+  font-size: 12px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-  margin-bottom: 18px;
+  letter-spacing: 0.14em;
+  color: var(--accent-2);
+  margin-bottom: 20px;
 }
-html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
+html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 14px; }
 .eyebrow::before {
+  /* small glowing dot */
   content: "";
-  width: 28px;
-  height: 1px;
-  background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
 }
 
 .h2 {
   font-size: clamp(32px, 4.6vw, 56px);
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 18px;
 }
 
 /* ---------- Buttons ---------- */
 .btn {
-  --bg-btn: linear-gradient(135deg, var(--gold-2), var(--gold));
+  --bg-btn: var(--accent);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -114,10 +169,11 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
   gap: 10px;
   padding: 15px 26px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   background: var(--bg-btn);
-  color: #1a1206;
-  font: 700 15px/1 var(--font);
+  color: #ffffff;
+  box-shadow: 0 8px 32px -8px rgba(59, 108, 255, 0.6);
+  font: 600 15px/1 var(--font);
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
@@ -133,14 +189,14 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
   transition: transform 0.8s var(--ease);
   z-index: -1;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -12px rgba(212, 175, 106, 0.6); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -12px rgba(59, 108, 255, 0.6); }
 .btn:hover::after { transform: translateX(120%); }
 .btn:disabled { opacity: 0.7; cursor: progress; transform: none; }
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .btn--small { padding: 11px 18px; font-size: 14px; }
-.btn--ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
-.btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-2); }
+.btn--ghost { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent-2); }
 .btn--light { --bg-btn: #fff; color: var(--bg); }
 .btn--full { width: 100%; }
 
@@ -157,12 +213,12 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(212, 175, 106, 0.14), transparent 45%);
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(59, 108, 255, 0.14), transparent 45%);
   opacity: 0;
   transition: opacity 0.4s var(--ease);
   pointer-events: none;
 }
-.card--glow:hover { border-color: rgba(212, 175, 106, 0.35); }
+.card--glow:hover { border-color: rgba(59, 108, 255, 0.35); }
 .card--glow:hover::before { opacity: 1; }
 
 .icon-box {
@@ -172,11 +228,11 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: rgba(212, 175, 106, 0.1);
+  background: rgba(59, 108, 255, 0.1);
 }
 .icon-box svg {
   width: 24px; height: 24px;
-  fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
 }
 
 /* ---------- Reveal on scroll (see RevealDirective) ---------- */
@@ -199,11 +255,7 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
 
 /* ---------- accent words: *word* in titles (see AccentPipe) ---------- */
 .accent {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold) 40%, #fff3d6 55%, var(--gold) 70%);
+  background: linear-gradient(100deg, var(--grad-from) 0%, var(--grad-to) 40%, var(--grad-from) 70%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -211,7 +263,6 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 15px; }
   animation: shine 6s linear infinite;
   padding-inline-end: 0.02em;
 }
-html[lang="ar"] .accent { font-family: inherit; font-style: normal; font-weight: inherit; }
 @keyframes shine { to { background-position: -250% 0; } }
 
 /* ---------- film grain over the whole page (very subtle) ---------- */
@@ -221,7 +272,7 @@ body::after {
   inset: 0;
   z-index: 200;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -253,7 +304,7 @@ dialog:focus-visible { outline: none; }
   height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(7, 17, 31, 0.7);
+  background: rgba(5, 7, 15, 0.7);
   backdrop-filter: blur(6px);
   color: #fff;
   font-size: 16px;
@@ -261,7 +312,7 @@ dialog:focus-visible { outline: none; }
   transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.4s var(--ease);
 }
 html[dir="rtl"] .dialog__close { margin: 16px 0 -60px 16px; }
-.dialog__close:hover { background: var(--gold); color: var(--bg); transform: rotate(90deg); }
+.dialog__close:hover { background: var(--accent); color: var(--bg); transform: rotate(90deg); }
 
 /* custom cursor is on: hide the system one on desktop */
 html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }

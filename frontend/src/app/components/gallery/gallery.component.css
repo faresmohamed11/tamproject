@@ -39,7 +39,7 @@
   background: var(--surface-2);
 }
 .tab:hover { color: var(--text); }
-.tab.is-active { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #1a1206; }
+.tab.is-active { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #ffffff; }
 .tab.is-active span { background: rgba(0, 0, 0, 0.12); }
 
 /* ---------- photo grid (bento layout) ---------- */
@@ -77,7 +77,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(7, 17, 31, 0.85));
+  background: linear-gradient(180deg, transparent 50%, rgba(5, 7, 15, 0.85));
   opacity: 0.7;
   transition: opacity 0.4s;
 }
@@ -107,16 +107,16 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(212, 175, 106, 0.92);
-  box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.6);
+  background: rgba(59, 108, 255, 0.92);
+  box-shadow: 0 0 0 0 rgba(59, 108, 255, 0.6);
   animation: pulse 2.2s var(--ease) infinite;
   transition: transform 0.4s var(--ease);
 }
 .tile:hover .play { transform: scale(1.1); }
 .play svg { width: 30px; height: 30px; fill: var(--bg); margin-inline-start: 4px; }
 @keyframes pulse {
-  70% { box-shadow: 0 0 0 26px rgba(212, 175, 106, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(212, 175, 106, 0); }
+  70% { box-shadow: 0 0 0 26px rgba(59, 108, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 108, 255, 0); }
 }
 
 /* ---------- lightbox ---------- */
@@ -146,7 +146,7 @@ figure video {
 }
 @keyframes zoomIn { from { opacity: 0; transform: scale(0.94); } }
 figcaption { display: flex; gap: 16px; color: var(--muted); font-size: 15px; }
-.count { font-family: var(--font-latin); color: var(--gold); }
+.count { font-family: var(--font-latin); color: var(--accent); }
 .nav {
   position: fixed;
   top: 50%;
@@ -155,14 +155,14 @@ figcaption { display: flex; gap: 16px; color: var(--muted); font-size: 15px; }
   margin-top: -28px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(7, 17, 31, 0.6);
+  background: rgba(5, 7, 15, 0.6);
   color: #fff;
   font-size: 30px;
   line-height: 1;
   cursor: pointer;
   transition: background 0.3s var(--ease), color 0.3s;
 }
-.nav:hover { background: var(--gold); color: var(--bg); }
+.nav:hover { background: var(--accent); color: var(--bg); }
 .nav--prev { inset-inline-start: 24px; }
 .nav--next { inset-inline-end: 24px; }
 :host-context([dir="rtl"]) .nav { scale: -1 1; }

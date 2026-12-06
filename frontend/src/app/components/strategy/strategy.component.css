@@ -19,7 +19,7 @@
 
 .num {
   font: 800 44px / 1 var(--font-latin);
-  background: linear-gradient(180deg, var(--gold-2), rgba(212, 175, 106, 0.2));
+  background: linear-gradient(180deg, var(--accent-2), rgba(59, 108, 255, 0.2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -40,7 +40,7 @@
 .pillar {
   position: sticky;
   top: calc(var(--header-h) + 40px + var(--i, 0) * 26px);
-  background: linear-gradient(160deg, #10223a, #0b1828);
+  background: linear-gradient(160deg, #111a33, #0a0e1a);
   box-shadow: 0 -20px 40px -20px rgba(0, 0, 0, 0.6);
   min-height: 220px;
   align-items: center;

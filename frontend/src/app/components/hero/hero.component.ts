@@ -15,7 +15,7 @@ export class HeroComponent implements AfterViewInit {
   readonly i18n = inject(LanguageService);
   private readonly video = viewChild<ElementRef<HTMLVideoElement>>('video');
 
-  /** Title split into words (each slides up on its own); *starred* words get the gold style */
+  /** Title split into words (each slides up on its own); *starred* words get the accent style */
   readonly words = computed(() => {
     const parts = new AccentPipe().transform(this.i18n.t('hero.title'));
     const words: { text: string; accent: boolean; tail: string }[] = [];

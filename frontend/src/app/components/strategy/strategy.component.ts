@@ -15,7 +15,7 @@ interface Pillar {
   selector: 'app-strategy',
   imports: [AccentTextComponent, RevealDirective, GlowDirective],
   template: `
-    <section class="section" id="strategy">
+    <section class="section section--grid" id="strategy">
       <div class="container strategy">
         <div class="head">
           <p class="eyebrow" appReveal>{{ i18n.t('strategy.eyebrow') }}</p>

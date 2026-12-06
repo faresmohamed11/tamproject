@@ -61,8 +61,8 @@ import { TranslationKey } from '../../../core/i18n/translations';
       filter: blur(100px);
       opacity: 0.5;
     }
-    .bg span:first-child { width: 480px; height: 480px; background: var(--maroon); top: -120px; inset-inline-end: -100px; }
-    .bg span:last-child { width: 400px; height: 400px; background: var(--teal); bottom: -140px; inset-inline-start: -100px; }
+    .bg span:first-child { width: 480px; height: 480px; background: var(--accent-deep); top: -120px; inset-inline-end: -100px; }
+    .bg span:last-child { width: 400px; height: 400px; background: var(--cyan); bottom: -140px; inset-inline-start: -100px; }
 
     .card {
       width: min(420px, 100%);
@@ -70,7 +70,7 @@ import { TranslationKey } from '../../../core/i18n/translations';
       gap: 18px;
       padding: 36px;
       border-radius: 28px;
-      background: rgba(11, 24, 40, 0.8);
+      background: rgba(10, 14, 26, 0.8);
       border: 1px solid var(--line);
       backdrop-filter: blur(20px);
       animation: rise 0.8s var(--ease);
@@ -89,16 +89,16 @@ import { TranslationKey } from '../../../core/i18n/translations';
       padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
       background: rgba(0, 0, 0, 0.25); color: var(--text); font: 500 16px var(--font);
     }
-    .field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212, 175, 106, 0.15); }
+    .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(59, 108, 255, 0.15); }
     .error { color: var(--danger); font-size: 14px; animation: shake 0.4s var(--ease); }
     @keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
     .spinner {
       width: 18px; height: 18px; border-radius: 50%;
-      border: 2px solid rgba(0, 0, 0, 0.25); border-top-color: #1a1206;
+      border: 2px solid rgba(0, 0, 0, 0.25); border-top-color: #ffffff;
       animation: spin 0.7s linear infinite;
     }
     .back { justify-self: center; font-size: 14px; color: var(--muted); }
-    .back:hover { color: var(--gold-2); }
+    .back:hover { color: var(--accent-2); }
   `,
 })
 export class LoginPage {
